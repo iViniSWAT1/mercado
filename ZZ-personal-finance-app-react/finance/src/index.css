@@ -1,0 +1,111 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    font-family: 'Inter', sans-serif;
+  }
+
+  body {
+    background-color: #09090B;
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  .card-finance {
+    background: linear-gradient(145deg, #18181B 0%, #27272A 100%);
+    border: 1px solid #3F3F46;
+  }
+
+  .card-finance:hover {
+    border-color: #52525B;
+    box-shadow: 0 0 30px rgba(37, 99, 235, 0.1);
+  }
+
+  .input-finance {
+    background: #27272A;
+    border: 1px solid #3F3F46;
+    color: #FAFAFA;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .input-finance:focus {
+    border-color: #2563EB;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  }
+
+  .btn-finance {
+    background: #2563EB;
+    transition: all 0.2s ease;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-finance:hover {
+    background: #1D4ED8;
+    transform: translateY(-1px);
+  }
+
+  .sidebar-item {
+    transition: all 0.2s ease;
+  }
+
+  .table-row {
+    border-bottom: 1px solid #27272A;
+    transition: background 0.15s ease;
+  }
+
+  .table-row:hover {
+    background: #27272A;
+  }
+
+  .positive {
+    color: #10B981;
+  }
+
+  .negative {
+    color: #EF4444;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: #27272A;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #3F3F46;
+    border-radius: 3px;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-in {
+    animation: slideIn 0.4s ease-out forwards;
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
