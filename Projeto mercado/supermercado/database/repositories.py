@@ -137,8 +137,7 @@ class VendaRepository:
         Returns:
             The id of the created sale.
         """
-        conn = get_db()
-        try:
+        with get_db() as conn:
             cursor = conn.cursor()
             # Use the calculated total from the property
             total = venda.total
@@ -165,8 +164,6 @@ class VendaRepository:
 
             conn.commit()
             return venda_id
-        finally:
-            conn.close()
 
     def listar_vendas_por_data(self, data: str) -> list[Venda]:
         """
@@ -180,6 +177,7 @@ class VendaRepository:
         """
         with get_db() as conn:
             cursor = conn.cursor()
+            # Fetch all sales for the date
             cursor.execute(
                 """
                 SELECT * FROM vendas
@@ -188,11 +186,29 @@ class VendaRepository:
                 """,
                 (data,)
             )
-            vendas = []
+            vendas = [self._row_to_venda(row) for row in cursor.fetchall()]
+
+            if not vendas:
+                return vendas
+
+            # Fetch all items for these sales in one query (fixes N+1)
+            venda_ids = [v.id for v in vendas]
+            placeholders = ",".join("?" * len(venda_ids))
+            cursor.execute(
+                f"SELECT * FROM itens_venda WHERE venda_id IN ({placeholders})",
+                venda_ids
+            )
+            itens_por_venda: dict[int, list[ItemVenda]] = {}
             for row in cursor.fetchall():
-                venda = self._row_to_venda(row)
-                venda.itens = self._buscar_itens(venda.id)
-                vendas.append(venda)
+                item = self._row_to_item(row)
+                if item.venda_id not in itens_por_venda:
+                    itens_por_venda[item.venda_id] = []
+                itens_por_venda[item.venda_id].append(item)
+
+            # Assign items to each sale
+            for venda in vendas:
+                venda.itens = itens_por_venda.get(venda.id, [])
+
             return vendas
 
     def _buscar_itens(self, venda_id: int) -> list[ItemVenda]:
