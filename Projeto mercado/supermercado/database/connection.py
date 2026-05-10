@@ -43,7 +43,7 @@ def init_db() -> None:
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             data_hora TEXT NOT NULL DEFAULT (datetime('now', 'localtime')),
             total REAL NOT NULL DEFAULT 0,
-            status TEXT NOT NULL DEFAULT 'pendente' CHECK(status IN ('pendente', 'concluida', 'cancelada'))
+            status TEXT NOT NULL DEFAULT 'confirmada' CHECK(status IN ('pendente', 'concluida', 'cancelada', 'confirmada'))
         )
     """)
 

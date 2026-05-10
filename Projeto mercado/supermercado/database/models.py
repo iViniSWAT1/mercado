@@ -19,9 +19,9 @@ class Produto:
     categoria: str = ""
     ativo: bool = True
 
-    def em_estoque(self) -> bool:
-        """Check if product is in stock."""
-        return self.ativo and self.quantidade_estoque > 0
+    def em_estoque(self, quantidade: float = 1.0) -> bool:
+        """Check if product has sufficient stock for the given quantity."""
+        return self.ativo and self.quantidade_estoque >= quantidade
 
 
 @dataclass
